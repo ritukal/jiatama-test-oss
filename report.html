@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>デモ結果コード復元｜地頭テスト OSS デモ版</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="name">地頭テスト OSS デモ版 — 結果コード復元</div>
+      <div class="sub">オフライン完結デモレポート表示（外部通信なし）</div>
+    </header>
+
+    <div class="demo-banner" role="note">
+      <strong>OSS デモ版（ダミー問題）</strong>：この結果表示・スコア計算は公開コードの動作確認用サンプルであり、本番の『地頭テスト』の設問・採点データ・評価基準とは一切異なります。
+    </div>
+
+    <h1>デモ用結果コードの復元</h1>
+    <p>
+      <code>index.html</code> のデモ実行後に発行される結果コード（例：<code>DEMO1-...</code>）を貼り付けると、ブラウザ内だけでデモ集計結果を復元表示します。
+    </p>
+
+    <div class="card-white">
+      <label for="code-input"><strong>デモ用結果コード</strong></label>
+      <input type="text" id="code-input" placeholder="DEMO1-YYYYMMDD-M3-A3-T3-111-XX" autocomplete="off">
+      <div class="alert" id="report-alert" role="alert"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-decode">結果コードを復元表示する</button>
+        <a class="btn btn-ghost" href="index.html">デモ診断画面へ戻る</a>
+      </div>
+    </div>
+
+    <section id="report-output" style="display: none;">
+      <h2>復元されたデモレポート（動作確認用）</h2>
+
+      <div class="demo-banner" id="rep-notice" role="note">
+        OSS デモ版（ダミー問題）：この結果表示・スコア計算は公開コードの動作確認用サンプルであり、本番の『地頭テスト』の設問・採点データ・評価基準とは一切異なります。
+      </div>
+
+      <div class="score-box">
+        <div class="note">デモ版スコア（単純加算・動作確認用）</div>
+        <div class="score-main" id="rep-summary"></div>
+        <div class="note">記録日：<span id="rep-date"></span> ／ 結果コード：<code id="rep-code"></code></div>
+      </div>
+
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>ダミー設問番号</th>
+            <th>デモ判定</th>
+          </tr>
+        </thead>
+        <tbody id="rep-status-body"></tbody>
+      </table>
+    </section>
+
+    <footer class="site">
+      地頭テスト OSS 公開候補 v1（オフライン完結デモ・外部通信なし）
+    </footer>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/report-app.js"></script>
+</body>
+</html>

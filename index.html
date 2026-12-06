@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地頭テスト OSS デモ版（公開用エンジン・ダミー問題）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="name">地頭テスト OSS デモ版</div>
+      <div class="sub">公開用診断エンジン・UI 構成サンプル（オフライン完結・外部通信なし）</div>
+    </header>
+
+    <div class="demo-banner" id="top-demo-banner" role="note">
+      <strong>OSS デモ版（ダミー問題）</strong>：この結果表示・スコア計算は公開コードの動作確認用サンプルであり、本番の『地頭テスト』の設問・採点データ・評価基準とは一切異なります。
+    </div>
+
+    <!-- トップ画面 -->
+    <section id="scr-top" class="screen active">
+      <h1>公開用エンジン 動作確認デモ</h1>
+      <p>
+        本ページは、地頭テストのサイト UI および診断エンジンの構造をオープンソースとして公開するためのデモ版です。
+        すべての処理はお使いのブラウザ内で完結し、外部サーバーへの通信やデータ送信は一切行いません。
+      </p>
+      <div class="card">
+        <p><strong>収録されているダミー設問（全3問・完全架空）</strong></p>
+        <ul>
+          <li>ダミー設問1（単一選択）：架空の社内通知文の矛盾チェック</li>
+          <li>ダミー設問2（複数選択）：架空のキャンペーン条件の読み取り</li>
+          <li>ダミー設問3（本文マーク）：架空のAI回答の事実確認ポイント</li>
+        </ul>
+        <p class="note">
+          ※本番の問題バンク・採点データ・配点重み・評価コメント原稿は含まれていません。
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-start">ダミー問題でデモを開始する</button>
+        <a class="btn btn-secondary" href="report.html">デモ用結果コード復元画面へ</a>
+      </div>
+    </section>
+
+    <!-- 設問画面 -->
+    <section id="scr-question" class="screen">
+      <div class="progress" id="q-progress"></div>
+      <h1 id="q-title"></h1>
+      <p id="q-instruction"></p>
+      <div class="card" id="q-material" style="white-space: pre-wrap;"></div>
+      <div id="q-input-area"></div>
+      <div class="alert" id="q-alert" role="alert"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-q-next">次へ</button>
+        <button type="button" class="btn btn-ghost" id="btn-q-skip">わからない（未挑戦として次へ）</button>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="scr-result" class="screen">
+      <h1>デモ集計結果（動作確認用）</h1>
+
+      <div class="demo-banner" id="result-notice" role="note">
+        OSS デモ版（ダミー問題）：この結果表示・スコア計算は公開コードの動作確認用サンプルであり、本番の『地頭テスト』の設問・採点データ・評価基準とは一切異なります。
+      </div>
+
+      <div class="score-box">
+        <div class="note">デモ版スコア（単純加算・動作確認用）</div>
+        <div class="score-main" id="result-score-main"></div>
+        <div class="note" id="result-score-sub"></div>
+      </div>
+
+      <h2>設問ごとの動作確認結果</h2>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>ダミー設問</th>
+            <th>デモ判定</th>
+            <th>動作確認用ダミー解説</th>
+          </tr>
+        </thead>
+        <tbody id="result-table-body"></tbody>
+      </table>
+
+      <h2>デモ用結果コード（オフライン復元テスト用）</h2>
+      <p class="note">
+        以下のコードは、単純加算のデモ結果を端末内で文字列化したものです。<code>report.html</code> でオフライン復元できます。
+      </p>
+      <div class="code-box" id="result-code"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-copy-code">結果コードをコピー</button>
+        <a class="btn" id="btn-open-report" href="report.html">この結果コードをレポート画面で開く</a>
+        <button type="button" class="btn btn-ghost" id="btn-retry">トップへ戻る</button>
+      </div>
+      <p class="note" id="copy-note"></p>
+    </section>
+
+    <footer class="site">
+      地頭テスト OSS 公開候補 v1（オフライン完結デモ・外部通信なし）
+    </footer>
+  </div>
+
+  <script src="js/sample-questions.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
