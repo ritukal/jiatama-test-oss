@@ -2,6 +2,16 @@
 (function () {
   "use strict";
 
+  // Novus by Pendo: boot the SDK once per page with an anonymous visitor.
+  // An empty visitor id lets the SDK reuse a previous anonymous visitor if one exists.
+  if (window.pendo && typeof window.pendo.initialize === "function") {
+    window.pendo.initialize({
+      visitor: {
+        id: ""
+      }
+    });
+  }
+
   var engine = window.JiatamaDemoEngine;
 
   function byId(id) {
