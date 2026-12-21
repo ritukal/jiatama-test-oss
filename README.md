@@ -15,12 +15,14 @@ Grok for Builders 等の外部プログラム・審査・技術紹介におけ�
 jiatama-oss-candidate-v1/
 ├── index.html                  # メイン診断画面（オフライン完結・file:// 直接起動対応）
 ├── report.html                 # デモ用結果コード復元画面（オフライン完結）
+├── preview.html                # 審査用プレビュー（index.html と同じ診断。http/https のときだけページ表示を計測）
 ├── css/
 │   └── style.css               # 共通スタイルシート（システムフォントのみ・外部CDNなし）
 ├── js/
 │   ├── sample-questions.js     # file:// 直接起動用フォールバック同梱データ
 │   ├── engine.js               # 公開用診断エンジン・汎用デモ集計・結果コード生成/復元
-│   ├── app.js                  # index.html 用 UI コントローラ
+│   ├── app.js                  # index.html / preview.html 用 UI コントローラ
+│   ├── pendo-preview.js        # preview.html 専用の計測（Novus by Pendo）。ほかのページは読み込まない
 │   └── report-app.js           # report.html 用 結果コード復元コントローラ
 ├── data/
 │   └── sample-questions.json   # 完全架空のダミー問題データ（HTTP 起動時の読み込み先）
@@ -52,6 +54,20 @@ jiatama-oss-candidate-v1/
   ```
 
 HTTP 起動時は `data/sample-questions.json` を読み込みます（取得に失敗した場合は自動的に同梱データへフォールバックします）。
+
+---
+
+## 審査用プレビュー（preview.html）と計測
+
+計測（Novus by Pendo）を読み込むのは `preview.html` だけです。`index.html`（診断）と `report.html`（結果コード復元）は計測を読み込まず、上記のとおり外部通信を行いません。
+
+`js/pendo-preview.js` の動作：
+
+- `file://` で開いたときは SDK を読み込みません。通信を切った状態でも診断から結果まで完走します。
+- セッションリプレイは使いません（`recording.enabled: false`）。
+- 送るのはページ表示だけです。クリック・入力・送信などの操作イベントは送りません（`analytics.excludeEvents`）。
+- 画面の文字は送りません（`excludeAllText`）。URL の `?` 以降と `#` 以降は送りません（`sanitizeUrl`）。回答と結果コードは送信内容に入りません。
+- 訪問者 ID は匿名で、端末に残しません（`disablePersistence`）。
 
 ---
 
