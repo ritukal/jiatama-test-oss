@@ -6,11 +6,36 @@
   var state = {
     data: null,
     index: 0,
-    responses: {}
+    responses: {},
+    summary: null
   };
 
   function byId(id) {
     return document.getElementById(id);
+  }
+
+  // Pendo Track Event 送信（Pendo エージェント未読み込み時は何もしない・計測失敗で画面動作を止めない）
+  function trackEvent(name, properties) {
+    try {
+      if (window.pendo && typeof window.pendo.track === "function") {
+        window.pendo.track(name, properties);
+      }
+    } catch (e) {
+      // 計測の失敗はアプリの動作に影響させない
+    }
+  }
+
+  function summaryProperties(summary) {
+    var props = {
+      total_questions: summary.totalQuestions,
+      attempted_count: summary.attemptedCount,
+      skipped_count: summary.skippedCount,
+      matched_count: summary.matchedCount
+    };
+    if (summary.simpleRatePercent !== null) {
+      props.simple_rate_percent = summary.simpleRatePercent;
+    }
+    return props;
   }
 
   function showScreen(id) {
@@ -206,6 +231,10 @@
 
   function renderResult() {
     var summary = engine.evaluateDemoSession(state.data.questions, state.responses);
+    state.summary = summary;
+
+    // Track Event：全設問の集計と結果コード発行が完了した時点で1回送信
+    trackEvent("Demo test completed", summaryProperties(summary));
 
     byId("result-notice").textContent = summary.notice;
     byId("result-score-main").textContent =
@@ -322,6 +351,8 @@
             .writeText(code)
             .then(function () {
               note.textContent = "デモ用結果コードをコピーしました。";
+              // Track Event：クリップボードへの書き込みが成功した場合のみ送信
+              trackEvent("Result code copied", state.summary ? summaryProperties(state.summary) : {});
             })
             .catch(function () {
               note.textContent = "クリップボードへのコピーに失敗しました。手動で選択してコピーしてください。";

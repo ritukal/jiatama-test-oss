@@ -8,6 +8,17 @@
     return document.getElementById(id);
   }
 
+  // Pendo Track Event 送信（Pendo エージェント未読み込み時は何もしない・計測失敗で画面動作を止めない）
+  function trackEvent(name, properties) {
+    try {
+      if (window.pendo && typeof window.pendo.track === "function") {
+        window.pendo.track(name, properties);
+      }
+    } catch (e) {
+      // 計測の失敗はアプリの動作に影響させない
+    }
+  }
+
   function showAlert(msg) {
     var el = byId("report-alert");
     if (!el) return;
@@ -20,7 +31,7 @@
     }
   }
 
-  function renderDecoded(rawCode) {
+  function renderDecoded(rawCode, source) {
     var out = byId("report-output");
     var decoded = engine.decodeDemoCode(rawCode);
     if (!decoded.ok) {
@@ -76,18 +87,31 @@
       tr.appendChild(td2);
       tbody.appendChild(tr);
     }
+
+    // Track Event：形式・チェックサム検証を通過し、レポートを表示した時点で送信
+    var props = {
+      restore_source: source,
+      total_questions: decoded.totalQuestions,
+      attempted_count: decoded.attemptedCount,
+      skipped_count: decoded.skippedCount,
+      matched_count: decoded.matchedCount
+    };
+    if (decoded.simpleRatePercent !== null) {
+      props.simple_rate_percent = decoded.simpleRatePercent;
+    }
+    trackEvent("Result code restored", props);
   }
 
   function init() {
     var input = byId("code-input");
     byId("btn-decode").addEventListener("click", function () {
-      renderDecoded(input.value);
+      renderDecoded(input.value, "manual");
     });
 
     if (window.location && window.location.hash && window.location.hash.length > 1) {
       var hashCode = decodeURIComponent(window.location.hash.slice(1));
       input.value = hashCode;
-      renderDecoded(hashCode);
+      renderDecoded(hashCode, "url_hash");
     }
   }
 
